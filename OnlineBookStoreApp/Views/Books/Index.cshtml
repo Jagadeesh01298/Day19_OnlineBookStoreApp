@@ -1,0 +1,68 @@
+﻿@model List<OnlineBookStoreApp.Models.Book>
+
+@{
+    ViewData["Title"] = "Books";
+}
+
+<h2>Available Books</h2>
+
+<a class="btn btn-success mb-3" asp-page="/Admin/AddBook">
+    Add New Book
+</a>
+
+<a class="btn btn-danger mb-3" asp-controller="Books" asp-action="TestError">
+    Test Error Filter
+</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Book Id</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>ISBN</th>
+            <th>Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var book in Model)
+        {
+            <tr>
+                <td>@book.Id</td>
+                <td>@book.Title</td>
+                <td>@book.Author</td>
+                <td>@book.ISBN</td>
+                <td>₹@book.Price</td>
+                <td>
+                    <a class="btn btn-primary"
+                           asp-controller="Books"
+                           asp-action="Details"
+                           asp-route-id="@book.Id">
+                        Details
+                    </a>
+
+                    <a class="btn btn-success"
+                           asp-controller="Books"
+                           asp-action="AddToCart"
+                           asp-route-id="@book.Id">
+                        Add to Cart
+                    </a>
+
+                    <a class="btn btn-warning"
+                           asp-page="/Admin/EditBook"
+                           asp-route-id="@book.Id">
+                        Edit
+                    </a>
+
+                    <a class="btn btn-danger"
+                           asp-page="/Admin/DeleteBook"
+                           asp-route-id="@book.Id">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

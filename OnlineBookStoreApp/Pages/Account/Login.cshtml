@@ -1,0 +1,36 @@
+﻿@page
+@model OnlineBookStoreApp.Pages.Account.LoginModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<h2>Login</h2>
+
+<div class="alert alert-info">
+    <strong>Admin Login:</strong><br />
+    Username: admin <br />
+    Password: admin123 <br /><br />
+
+    <strong>User Login:</strong><br />
+    Username: user <br />
+    Password: password
+</div>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Username</label>
+        <input asp-for="LoginData.Username" class="form-control" />
+        <span asp-validation-for="LoginData.Username" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Password</label>
+        <input asp-for="LoginData.Password" type="password" class="form-control" />
+        <span asp-validation-for="LoginData.Password" class="text-danger"></span>
+    </div>
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <button type="submit" class="btn btn-success">Login</button>
+</form>

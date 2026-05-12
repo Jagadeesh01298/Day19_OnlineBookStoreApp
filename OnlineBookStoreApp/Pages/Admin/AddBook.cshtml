@@ -1,0 +1,38 @@
+﻿@page
+@model OnlineBookStoreApp.Pages.Admin.AddBookModel
+
+@{
+    ViewData["Title"] = "Add Book";
+}
+
+<h2>Add Book</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Title</label>
+        <input asp-for="Book.Title" class="form-control" />
+        <span asp-validation-for="Book.Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Author</label>
+        <input asp-for="Book.Author" class="form-control" />
+        <span asp-validation-for="Book.Author" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>ISBN</label>
+        <input asp-for="Book.ISBN" class="form-control" />
+        <span asp-validation-for="Book.ISBN" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Price</label>
+        <input asp-for="Book.Price" class="form-control" />
+        <span asp-validation-for="Book.Price" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Book</button>
+
+    <a class="btn btn-secondary" asp-controller="Books" asp-action="Index">Cancel</a>
+</form>

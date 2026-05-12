@@ -1,0 +1,32 @@
+﻿@page
+@model OnlineBookStoreApp.Pages.Account.RegisterModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<h2>Register</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Username</label>
+        <input asp-for="RegisterData.Username" class="form-control" />
+        <span asp-validation-for="RegisterData.Username" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Password</label>
+        <input asp-for="RegisterData.Password" type="password" class="form-control" />
+        <span asp-validation-for="RegisterData.Password" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Role</label>
+        <select asp-for="RegisterData.Role" class="form-control">
+            <option value="User">User</option>
+            <option value="Admin">Admin</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Register</button>
+</form>

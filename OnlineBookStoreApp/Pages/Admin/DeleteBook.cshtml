@@ -1,0 +1,23 @@
+﻿@page "{id:int}"
+@model OnlineBookStoreApp.Pages.Admin.DeleteBookModel
+
+@{
+    ViewData["Title"] = "Delete Book";
+}
+
+<h2>Delete Book</h2>
+
+<div class="alert alert-warning">
+    Are you sure you want to delete this book?
+</div>
+
+<p><strong>Title:</strong> @Model.Book.Title</p>
+<p><strong>Author:</strong> @Model.Book.Author</p>
+<p><strong>ISBN:</strong> @Model.Book.ISBN</p>
+<p><strong>Price:</strong> ₹@Model.Book.Price</p>
+
+<form method="post">
+    <button type="submit" class="btn btn-danger">Delete</button>
+
+    <a class="btn btn-secondary" asp-controller="Books" asp-action="Index">Cancel</a>
+</form>

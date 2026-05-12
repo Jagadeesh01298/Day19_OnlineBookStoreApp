@@ -1,0 +1,40 @@
+﻿@page "{id:int}"
+@model OnlineBookStoreApp.Pages.Admin.EditBookModel
+
+@{
+    ViewData["Title"] = "Edit Book";
+}
+
+<h2>Edit Book</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Book.Id" />
+
+    <div class="mb-3">
+        <label>Title</label>
+        <input asp-for="Book.Title" class="form-control" />
+        <span asp-validation-for="Book.Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Author</label>
+        <input asp-for="Book.Author" class="form-control" />
+        <span asp-validation-for="Book.Author" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>ISBN</label>
+        <input asp-for="Book.ISBN" class="form-control" />
+        <span asp-validation-for="Book.ISBN" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Price</label>
+        <input asp-for="Book.Price" class="form-control" />
+        <span asp-validation-for="Book.Price" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Update Book</button>
+
+    <a class="btn btn-secondary" asp-controller="Books" asp-action="Index">Cancel</a>
+</form>

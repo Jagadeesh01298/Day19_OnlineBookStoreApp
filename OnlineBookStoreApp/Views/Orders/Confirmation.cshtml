@@ -1,0 +1,15 @@
+﻿@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<h2>Order Confirmation</h2>
+
+<div class="alert alert-success">
+    @ViewBag.Message
+</div>
+
+<a class="btn btn-primary"
+       asp-controller="Books"
+       asp-action="Index">
+    Continue Shopping
+</a>

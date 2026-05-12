@@ -1,0 +1,30 @@
+﻿@model OnlineBookStoreApp.Models.Book
+
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<h2>Book Details</h2>
+
+<div class="card">
+    <div class="card-body">
+        <h4>@Model.Title</h4>
+
+        <p><strong>Author:</strong> @Model.Author</p>
+        <p><strong>ISBN:</strong> @Model.ISBN</p>
+        <p><strong>Price:</strong> ₹@Model.Price</p>
+
+        <a class="btn btn-success"
+               asp-controller="Books"
+               asp-action="AddToCart"
+               asp-route-id="@Model.Id">
+            Add to Cart
+        </a>
+
+        <a class="btn btn-secondary"
+               asp-controller="Books"
+               asp-action="Index">
+            Back
+        </a>
+    </div>
+</div>
